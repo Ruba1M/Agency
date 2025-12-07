@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title> Hyper Creative Agency</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    /* ---------- Font (GE SS Two) ----------
+       ضع ملفات الخط في /fonts/GE_SS_Two.woff2 أو غيّر المسار حسب مكانك */
+    @font-face {
+      font-family: 'GE SS Two';
+      src: url('fonts/GE_SS_Two.woff2') format('woff2');
+      font-weight: 300 800;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root{
+      --bg:#0b0b10;
+      --panel:#0f0f16;
+      --accent1:#ffb84d; /* ذهبي لامع */
+      --accent2:#7b3cff; /* بنفسجي قوي */
+      --glass: rgba(255, 255, 255, 0.824);
+      --muted: rgba(255,255,255,0.65);
+    }
+
+    html,body{
+      height:100%;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(123,60,255,0.06), transparent),
+                  radial-gradient(900px 400px at 90% 90%, rgba(255,184,77,0.04), transparent),
+                  var(--bg);
+      color:#ffffff;
+      font-family: "GE SS Two", "Cairo", Tahoma, sans-serif;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* ---------- NAVBAR ---------- */
+    .navbar {
+      background: linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+    .navbar-brand { font-weight:800; color:var(--accent1); letter-spacing:1px; }
+
+    .nav-link { color:var(--muted) !important; font-weight:600; }
+    .nav-link:hover{ color:#fff !important; }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      padding:100px 0 70px;
+      position:relative;
+      overflow:visible;
+    }
+    .hero-card{
+      background: linear-gradient(135deg, rgba(123,60,255,0.12), rgba(255,184,77,0.06));
+      border-radius:18px;
+      padding:36px;
+      box-shadow: 0 18px 50px rgba(11,11,16,0.7);
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+    .hero h1{
+      font-size:44px;
+      line-height:1.05;
+      font-weight:800;
+      letter-spacing:0.6px;
+    }
+    .hero p.lead{ color:var(--muted); font-size:18px; margin-top:12px; }
+
+    /* floating 3D shapes */
+    .blob {
+      position:absolute;
+      filter: blur(40px);
+      opacity:0.35;
+      transform: scale(1.1);
+      z-index:0;
+    }
+    .blob.one{ width:420px; height:420px; background:linear-gradient(45deg,var(--accent2), #3f00ff); top:-80px; right: -80px; border-radius:50%; }
+    .blob.two{ width:300px; height:300px; background:linear-gradient(45deg,var(--accent1), #ffc66b); bottom:-100px; left:-80px; border-radius:50%; opacity:0.25; }
+
+    /* ---------- SERVICES CARDS ---------- */
+    .service {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:14px;
+      padding:22px;
+      transition: transform .35s cubic-bezier(.2,.9,.3,1), box-shadow .35s;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .service:hover{
+      transform: translateY(-18px) rotateX(6deg);
+      box-shadow: 0 26px 50px rgba(0,0,0,0.6), 0 6px 30px rgba(123,60,255,0.06);
+    }
+    .service .icon{
+      width:72px;height:72px;border-radius:12px;
+      display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(135deg,var(--accent2), var(--accent1));
+      font-size:28px; color:#0b0b10;
+      box-shadow: 0 8px 20px rgba(123,60,255,0.14);
+    }
+    .service h5{ font-weight:700; margin-top:14px; }
+
+    /* ---------- BOOKING PANEL ---------- */
+    .booking {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:18px;
+      padding:26px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .form-control, .form-select { background: transparent; color: #fff; border:1px solid rgba(255,255,255,0.06); }
+    .form-control::placeholder{ color: rgba(255,255,255,0.45); }
+
+    .btn-primary {
+      background: linear-gradient(90deg,var(--accent2), var(--accent1));
+      border: none;
+      box-shadow: 0 10px 30px rgba(123,60,255,0.18);
+      font-weight:700;
+    }
+
+    /* Booking slots */
+    .slot {
+      border-radius:10px; padding:8px 12px; margin:6px; display:inline-block; cursor:pointer;
+      background: rgba(255,255,255,0.03); color:var(--muted); border:1px solid rgba(255,255,255,0.03);
+    }
+    .slot.active { background: linear-gradient(90deg,var(--accent2), var(--accent1)); color:#0b0b10; font-weight:700; box-shadow: 0 12px 30px rgba(123,60,255,0.12); }
+
+    /* ---------- PORTFOLIO ---------- */
+    .work-card { border-radius:14px; overflow:hidden; transform-origin:center; transition: transform .4s; }
+    .work-card:hover{ transform: scale(1.03) translateY(-10px); box-shadow: 0 30px 70px rgba(0,0,0,0.6); }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:36px 0;
+      margin-top:40px;
+      border-top:1px solid rgba(255,255,255,0.03);
+    }
+
+    /* Responsive tweaks */
+    @media (max-width:768px){
+      .hero h1{ font-size:30px; }
+      .blob.one{ display:none; }
+    }
+
+    /* small animations */
+    .fadeUp { opacity:0; transform: translateY(20px); transition: all .7s ease-out; }
+    .inView { opacity:1; transform: translateY(0); }
+    .text-muted {
+    --bs-text-opacity: 1;
+    color: #676c70 !important;
+}
+  </style>
+</head>
+<body>
+
+  <!-- floating blobs -->
+  <div class="blob one"></div>
+  <div class="blob two"></div>
+
+  <!-- NAV -->
+  <nav class="navbar navbar-expand-lg py-3">
+    <div class="container">
+      <a class="navbar-brand" href="#">سويّق<span style="color:var(--muted); font-weight:600">Agency</span></a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#services">خدمات</a></li>
+          <li class="nav-item"><a class="nav-link" href="#work">أعمالنا</a></li>
+          <li class="nav-item"><a class="nav-link" href="#booking">حجز</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">تواصل</a></li>
+          <li class="nav-item ms-3"><button class="btn btn-outline-light" id="viewBookingsBtn">لوحة الحجوزات</button></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-card row align-items-center">
+        <div class="col-lg-7">
+          <h1 class="fadeUp">ابتكار بصري، نتائج قابلة للقياس — تجربة تسويق ثلاثية الأبعاد</h1>
+          <p class="lead fadeUp" style="transition-delay:.08s">
+            ندمج التصميم، السرد، والتقنية لصناعة حملات تحدث ضجة. للماركات التي لا ترضى بأن تُنسى.
+          </p>
+          <div class="mt-4 fadeUp" style="transition-delay:.12s">
+            <a href="#booking" class="btn btn-primary btn-lg me-2">احجز استشارتك الآن</a>
+            <a href="#work" class="btn btn-outline-light btn-lg">شاهد أعمالنا</a>
+          </div>
+        </div>
+
+        <div class="col-lg-5 text-center mt-4 mt-lg-0">
+          <div class="booking" style="max-width:420px; margin:auto;">
+            <h5 class="fw-bold mb-2">ابدأ بحجز سريع</h5>
+            <p class="text-muted small">اختار تاريخ + وقت وسيتم تأكيد الحجز فورًا</p>
+
+            <form id="quickBookingForm">
+              <input class="form-control mb-2" type="text" id="qname" placeholder="الاسم الكامل" required>
+              <input class="form-control mb-2" type="tel" id="qphone" placeholder="05xxxxxxxx" required>
+              <select class="form-select mb-2" id="qservice">
+                <option>اختار الخدمة</option>
+                <option>إدارة سوشيال ميديا</option>
+                <option>حملات إعلانية</option>
+                <option>تصميم براند </option>
+                <option>استشارة</option>
+              </select>
+              <input class="form-control mb-2" type="date" id="qdate" required>
+              <div id="slots" class="mb-2 d-flex flex-wrap"></div>
+
+              <button class="btn btn-primary w-100" type="submit">تأكيد الحجز</button>
+            </form>
+
+            <small class="d-block text-muted mt-2">يمكنك مراجعة الحجوزات عبر زر "لوحة الحجوزات"</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SERVICES -->
+  <section id="services" class="container py-5">
+    <!-- FEATURED NEW SERVICE — AI COMPETITOR ANALYZER -->
+    <div class="text-center mb-4">
+      <h3 class="fw-bold">خدمات مبتكرة</h3>
+      <p class="text-muted">من البراندنج للحملات المدفوعة وصناعة المحتوى — حلول متكاملة.</p>
+    </div>
+
+    <div class="row g-4">
+        <!-- FEATURED NEW SERVICE — AI COMPETITOR ANALYZER -->
+<div class="col-md-4">
+  <div class="service p-4">
+    <div class="icon"><i class="bi bi-cpu"></i></div>
+    <h5>نظام تحليل المنافسين الذكي (AI)</h5>
+    <p class="text-muted">
+      أداة تعتمد على الذكاء الاصطناعي لتحليل منافسيك، جمع بياناتهم، معرفة نقاط قوتهم وضعفهم، وإعطائك تقرير احترافي جاهز للتنفيذ.
+    </p>
+  </div>
+</div>
+      <div class="col-md-4">
+        <div class="service p-4">
+          <div class="icon"><i class="bi bi-lightning-charge"></i></div>
+          <h5>استراتيجية تسويق مبتكرة</h5>
+          <p class="text-muted">خطة عملية مبنية على بيانات لتحويل الوعي إلى مبيعات.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="service p-4">
+          <div class="icon"><i class="bi bi-camera-video"></i></div>
+          <h5>إنتاج محتوى وفيديو</h5>
+          <p class="text-muted">فيديوهات قصيرة وإعلانات مهيئة للمنصات لرفع نسبة التحويل.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="service p-4">
+          <div class="icon"><i class="bi bi-graph-up"></i></div>
+          <h5>إعلانات مدفوعة وتحسين الأداء</h5>
+          <p class="text-muted">تحسين عوائد الإعلانات (ROAS) وتقارير دقيقة أسبوعية.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK / PORTFOLIO -->
+  <section id="work" class="container py-5">
+    <div class="text-center mb-4">
+      <h3 class="fw-bold">أعمالنا الأخيرة</h3>
+      <p class="text-muted">نماذج مختارة من حملاتنا وتصاميمنا.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="work-card">
+          <img src="https://via.placeholder.com/600x400/7b3cff/fff?text=Ramadan+Campaign" alt="" class="w-100">
+          <div class="p-3 bg-body-secondary" style="background:transparent;">
+            <h6 class="fw-bold">حملة رمضان لمطعم</h6>
+            <p class="text-muted small">زيادة التفاعل 220% ومضاعفة الطلبات عبر الإعلانات.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="work-card">
+          <img src="https://via.placeholder.com/600x400/ffc66b/111?text=Brand+Launch" alt="" class="w-100">
+          <div class="p-3">
+            <h6 class="fw-bold">إطلاق علامة جديدة</h6>
+            <p class="text-muted small">هوية كاملة، دليل استخدام للشعار، وحملة إطلاق.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="work-card">
+          <img src="https://via.placeholder.com/600x400/00bcd4/fff?text=Social+Growth" alt="" class="w-100">
+          <div class="p-3">
+            <h6 class="fw-bold">نمو سوشيال ميديا</h6>
+            <p class="text-muted small">نمو عضوي وتحسين جودة المحتوى بقالب بصري موحّد.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DETAILED BOOKING SECTION -->
+  <section id="booking" class="container py-5">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-6">
+        <div class="booking">
+          <h4 class="fw-bold mb-3">نظام الحجز الاحترافي</h4>
+          <form id="bookingForm">
+            <div class="mb-3">
+              <label class="form-label">الاسم</label>
+              <input class="form-control" id="name" placeholder="الاسم الكامل" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">الهاتف</label>
+              <input class="form-control" id="phone" placeholder="05xxxxxxxx" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">الخدمة</label>
+              <select class="form-select" id="service">
+                <option>إدارة سوشيال ميديا</option>
+                <option>حملات إعلانية</option>
+                <option>تصميم براند</option>
+                <option>استشارة</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">التاريخ</label>
+              <input class="form-control" type="date" id="date" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">الوقت</label>
+              <div id="timeSlots" class="d-flex flex-wrap"></div>
+            </div>
+
+            <button class="btn btn-primary" type="submit">حجز الموعد</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="p-4 rounded" style="background:var(--panel); border-radius:12px;">
+          <h5 class="fw-bold">مزايا النظام</h5>
+          <ul class="text-muted">
+            <li>واجهة سهلة للحجز</li>
+            <li>تخزين الحجوزات محليًا (localStorage)</li>
+            <li>لوحة عرض الحجوزات قابلة للتصدير لاحقًا</li>
+            <li>سهل الربط بباك-إند (API)</li>
+          </ul>
+          <hr style="border-color:rgba(255,255,255,0.03)">
+          <h6 class="fw-bold">ملاحظة</h6>
+          <p class="text-muted small">يمكن تعديل أوقات العمل والمهلات في الكود أدناه بسرعة.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- DETAILED BOOKING SECTION — Smart Consultation Cards -->
+<section id="booking" class="container py-5">
+  <div class="text-center mb-4">
+    <h4 class="fw-bold">اختر استشارتك وحجز الموعد بسهولة</h4>
+    <p class="text-muted small">بطاقات مصممة بعناية لعرض المستشارين والأوقات المتاحة.</p>
+  </div>
+
+  <div class="row g-4">
+    <!-- CARD 1 -->
+    <div class="col-md-4">
+      <div class="service p-4 text-center">
+        <img src="https://via.placeholder.com/150" class="rounded-circle mb-3" alt="Consultant 1">
+        <h5 class="fw-bold">سناء الخطيب</h5>
+        <p class="text-muted small">خبيرة استراتيجيات التسويق</p>
+        <p class="text-muted small">تقييم: ⭐⭐⭐⭐☆</p>
+
+        <div class="d-flex justify-content-center flex-wrap mb-2">
+          <div class="slot" data-time="10:00">10:00</div>
+          <div class="slot" data-time="11:30">11:30</div>
+          <div class="slot" data-time="13:00">13:00</div>
+        </div>
+        <button class="btn btn-primary w-100 bookBtn">حجز هذا الموعد</button>
+      </div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="col-md-4">
+      <div class="service p-4 text-center">
+        <img src="https://via.placeholder.com/150" class="rounded-circle mb-3" alt="Consultant 2">
+        <h5 class="fw-bold">ريان العمري</h5>
+        <p class="text-muted small">خبير الحملات المدفوعة</p>
+        <p class="text-muted small">تقييم: ⭐⭐⭐⭐⭐</p>
+
+        <div class="d-flex justify-content-center flex-wrap mb-2">
+          <div class="slot" data-time="09:30">09:30</div>
+          <div class="slot" data-time="12:00">12:00</div>
+          <div class="slot" data-time="14:30">14:30</div>
+        </div>
+        <button class="btn btn-primary w-100 bookBtn">حجز هذا الموعد</button>
+      </div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="col-md-4">
+      <div class="service p-4 text-center">
+        <img src="https://via.placeholder.com/150" class="rounded-circle mb-3" alt="Consultant 3">
+        <h5 class="fw-bold">ليلى الزهراني</h5>
+        <p class="text-muted small">خبيرة المحتوى والإبداع</p>
+        <p class="text-muted small">تقييم: ⭐⭐⭐⭐☆</p>
+
+        <div class="d-flex justify-content-center flex-wrap mb-2">
+          <div class="slot" data-time="10:30">10:30</div>
+          <div class="slot" data-time="12:30">12:30</div>
+          <div class="slot" data-time="15:00">15:00</div>
+        </div>
+        <button class="btn btn-primary w-100 bookBtn">حجز هذا الموعد</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Modal Confirmation -->
+<div class="modal fade" id="consultModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="background:var(--panel); color:#fff; border:none;">
+      <div class="modal-header border-0">
+        <h5 class="modal-title">تأكيد الحجز</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p id="modalText"></p>
+        <input type="text" id="clientName" class="form-control mb-2" placeholder="الاسم الكامل" required>
+        <input type="tel" id="clientPhone" class="form-control" placeholder="05xxxxxxxx" required>
+      </div>
+      <div class="modal-footer border-0">
+        <button id="confirmBtnModal" class="btn btn-primary w-100">تأكيد الحجز</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const consultModal = new bootstrap.Modal(document.getElementById('consultModal'));
+  let selectedConsultant = null;
+  let selectedTime = null;
+
+  document.querySelectorAll('.bookBtn').forEach(btn => {
+    btn.addEventListener('click', ()=>{
+      const card = btn.closest('.service');
+      selectedConsultant = card.querySelector('h5').textContent;
+      const activeSlot = card.querySelector('.slot.active');
+      selectedTime = activeSlot ? activeSlot.dataset.time : null;
+
+      if(!selectedTime){
+        alert('الرجاء اختيار وقت مناسب');
+        return;
+      }
+
+      document.getElementById('modalText').textContent = `حجز مع ${selectedConsultant} الساعة ${selectedTime}`;
+      document.getElementById('clientName').value = '';
+      document.getElementById('clientPhone').value = '';
+      consultModal.show();
+    });
+  });
+
+  // slot selection inside cards
+  document.querySelectorAll('.slot').forEach(s=>{
+    s.addEventListener('click', ()=>{
+      const siblings = s.parentElement.querySelectorAll('.slot');
+      siblings.forEach(x=>x.classList.remove('active'));
+      s.classList.add('active');
+    });
+  });
+
+  document.getElementById('confirmBtnModal').addEventListener('click', ()=>{
+    const name = document.getElementById('clientName').value.trim();
+    const phone = document.getElementById('clientPhone').value.trim();
+    if(!name || !phone){ alert('الرجاء تعبئة الاسم والهاتف'); return; }
+
+    const booking = { name, phone, consultant:selectedConsultant, time:selectedTime, id:Date.now() };
+    const bookings = JSON.parse(localStorage.getItem('swq_bookings')||'[]');
+    bookings.push(booking);
+    localStorage.setItem('swq_bookings', JSON.stringify(bookings));
+
+    alert('تم تأكيد الحجز بنجاح!');
+    consultModal.hide();
+
+    // reset slot selection
+    document.querySelectorAll('.slot.active').forEach(x=>x.classList.remove('active'));
+  });
+</script>
+
+  <!-- CONTACT / FOOTER -->
+  <footer id="contact" class="mt-5">
+    <div class="container text-center">
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <h5 class="fw-bold">تواصل معنا</h5>
+          <p class="text-muted small">📧 info@example.com • 📞 000-000-0000 • واتساب: 05xxxxxxxx</p>
+        </div>
+        <div class="col-md-6">
+          <p class="text-muted">© 2025 سويّق Agency — تصميم مبتكر ونتائج تقاس بالأرقام</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal: Bookings Dashboard -->
+  <div class="modal fade" id="bookingsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content" style="background:var(--panel); color:#fff; border:none;">
+        <div class="modal-header border-0">
+          <h5 class="modal-title">لوحة الحجوزات</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div id="bookingsList"></div>
+        </div>
+        <div class="modal-footer border-0">
+          <button id="exportBtn" class="btn btn-outline-light">تصدير CSV</button>
+          <button id="clearBtn" class="btn btn-danger">مسح الكل</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap + JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // ---------- Helpers ----------
+    const $ = (sel, el=document) => el.querySelector(sel);
+    const $$ = (sel, el=document) => Array.from(el.querySelectorAll(sel));
+
+    // ---------- Slots logic ----------
+    const defaultSlots = [
+      "09:00","09:30","10:00","10:30","11:00","11:30",
+      "13:00","13:30","14:00","14:30","15:00","15:30"
+    ];
+
+    function renderSlots(container, selectedSlot=null){
+      container.innerHTML = '';
+      defaultSlots.forEach(s=>{
+        const btn = document.createElement('div');
+        btn.className = 'slot';
+        btn.textContent = s;
+        btn.dataset.time = s;
+        if(s === selectedSlot) btn.classList.add('active');
+        btn.addEventListener('click', ()=>{
+          $$('.slot', container).forEach(x=>x.classList.remove('active'));
+          btn.classList.add('active');
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    // initial small form slots
+    renderSlots($('#slots'));
+
+    // when quick booking date changes, we could later filter occupied slots (placeholder)
+    $('#qdate').addEventListener('change', ()=> {
+      // placeholder: can add logic to fetch booked slots for that date
+    });
+
+    // Quick booking submit
+    $('#quickBookingForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = $('#qname').value.trim();
+      const phone = $('#qphone').value.trim();
+      const service = $('#qservice').value;
+      const date = $('#qdate').value;
+      const slotEl = $$('#slots .slot').find(x=>x.classList.contains('active'));
+      const time = slotEl ? slotEl.dataset.time : null;
+
+      if(!name||!phone||!date||!time){ alert('الرجاء ملء جميع الحقول واختيار وقت.'); return; }
+
+      saveBooking({ name, phone, service, date, time, id: Date.now() });
+      alert('تم حفظ الحجز! راجعي لوحة الحجوزات للتأكيد.');
+      $('#quickBookingForm').reset();
+      renderSlots($('#slots'));
+    });
+
+    // Detailed booking: render slots and submit
+    const timeSlotsContainer = $('#timeSlots');
+    renderSlots(timeSlotsContainer);
+
+    $('#bookingForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = $('#name').value.trim();
+      const phone = $('#phone').value.trim();
+      const service = $('#service').value;
+      const date = $('#date').value;
+      const slotEl = $$('#timeSlots .slot').find(x=>x.classList.contains('active'));
+      const time = slotEl ? slotEl.dataset.time : null;
+
+      if(!name||!phone||!date||!time){ alert('عفواً، يرجى تعبئة جميع الحقول واختيار الوقت.'); return; }
+
+      saveBooking({ name, phone, service, date, time, id: Date.now() });
+      alert('تم حجز الموعد بنجاح!');
+      $('#bookingForm').reset();
+      renderSlots(timeSlotsContainer);
+    });
+
+    // ---------- Storage & Dashboard ----------
+    function getBookings(){
+      try {
+        return JSON.parse(localStorage.getItem('swq_bookings') || '[]');
+      } catch { return []; }
+    }
+    function saveBooking(b){
+      const arr = getBookings();
+      arr.push(b);
+      localStorage.setItem('swq_bookings', JSON.stringify(arr));
+    }
+
+    function renderBookingsList(){
+      const list = getBookings();
+      const container = $('#bookingsList');
+      if(list.length === 0){ container.innerHTML = '<p class="text-muted">لا توجد حجوزات حالياً.</p>'; return; }
+
+      let html = '<div class="table-responsive"><table class="table table-borderless text-white"><thead><tr class="text-muted"><th>الاسم</th><th>الهاتف</th><th>الخدمة</th><th>التاريخ</th><th>الوقت</th><th></th></tr></thead><tbody>';
+      list.forEach((b, i)=>{
+        html += `<tr>
+          <td>${escapeHtml(b.name)}</td>
+          <td>${escapeHtml(b.phone)}</td>
+          <td>${escapeHtml(b.service)}</td>
+          <td>${escapeHtml(b.date)}</td>
+          <td>${escapeHtml(b.time)}</td>
+          <td><button class="btn btn-sm btn-outline-light" data-id="${b.id}" onclick="removeBooking(${b.id})">حذف</button></td>
+        </tr>`;
+      });
+      html += '</tbody></table></div>';
+      container.innerHTML = html;
+    }
+
+    window.removeBooking = function(id){
+      const arr = getBookings().filter(x=>x.id !== id);
+      localStorage.setItem('swq_bookings', JSON.stringify(arr));
+      renderBookingsList();
+    }
+
+    // modal open
+    const bookingsModal = new bootstrap.Modal($('#bookingsModal'));
+    $('#viewBookingsBtn').addEventListener('click', ()=>{
+      renderBookingsList();
+      bookingsModal.show();
+    });
+
+    // clear all
+    $('#clearBtn').addEventListener('click', ()=>{
+      if(confirm('هل تريد مسح جميع الحجوزات؟')) {
+        localStorage.removeItem('swq_bookings');
+        renderBookingsList();
+      }
+    });
+
+    // export CSV
+    $('#exportBtn').addEventListener('click', ()=>{
+      const rows = getBookings();
+      if(rows.length===0){ alert('لا توجد حجوزات للتصدير'); return; }
+      let csv = 'الاسم,الهاتف,الخدمة,التاريخ,الوقت\n';
+      rows.forEach(r => { csv += `${escapeCsv(r.name)},${escapeCsv(r.phone)},${escapeCsv(r.service)},${r.date},${r.time}\n`; });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'bookings.csv'; a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // small helpers
+    function escapeHtml(s){ return String(s).replace(/[&<>"]/g, c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' })[c]); }
+    function escapeCsv(s){ return `"${String(s).replace(/"/g,'""')}"`; }
+
+    // On load: inView animations
+    document.addEventListener('DOMContentLoaded', ()=>{
+      setTimeout(()=>{ document.querySelectorAll('.fadeUp').forEach((el, i)=> { setTimeout(()=> el.classList.add('inView'), i*80); }); }, 150);
+    });
+
+  </script>
+</body>
+</html>

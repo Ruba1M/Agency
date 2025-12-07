@@ -1,0 +1,46 @@
+:root{
+      --brand:#7c4a2e;
+      --accent:#f6e9e3;
+    }
+
+    body{
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: linear-gradient(180deg, #fff 0%, #f8f7f6 100%);
+      color:#222;
+    }
+
+    .brand{
+      color:var(--brand);
+      font-weight:700;
+    }
+
+    header .nav-link{
+      color:rgba(0,0,0,0.7);
+    }
+
+    .hero{
+      background: linear-gradient(90deg, rgba(124,74,46,0.06), rgba(124,74,46,0.02));
+      border-radius:16px;
+      padding:22px;
+    }
+
+    .card-appointment{
+      border-left:4px solid var(--brand);
+    }
+
+    footer{
+      margin-top:40px;
+      padding:24px 0;
+      color:rgba(0,0,0,0.6);
+    }
+
+    @media (max-width:576px){
+      .hero { padding:16px; }
+    }
+
+    /* small helper for form validation */
+    .was-validated .form-control:invalid, .form-control.is-invalid {
+      border-color:#dc3545;
+      box-shadow:none;
+    }
+ 
